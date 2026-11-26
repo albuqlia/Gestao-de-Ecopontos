@@ -22,7 +22,6 @@ import java.util.List;
 
 public class RegistroColetaBoundary extends Application {
 
-    // 1. Componentes do Formulário (UI Controls)
     private TextField txtId = new TextField();
     private TextField txtNomeMotorista = new TextField();
     private TextField txtCpf = new TextField();
@@ -32,15 +31,12 @@ public class RegistroColetaBoundary extends Application {
     private DatePicker txtDataColeta = new DatePicker(LocalDate.now());
     private ComboBox<Ecoponto> cmbEcoponto = new ComboBox<>();
 
-    // 2. Botões de Ação
     private Button btnSalvar = new Button("Salvar");
     private Button btnPesquisar = new Button("Pesquisar por Motorista");
     private Button btnNovo = new Button("Novo / Limpar");
 
-    // 3. Tabela de Registros
     private TableView<RegistroColeta> table = new TableView<>();
 
-    // 4. Instância da camada Control
     private RegistroColetaControl control = new RegistroColetaControl();
 
     @Override
@@ -48,23 +44,17 @@ public class RegistroColetaBoundary extends Application {
         BorderPane mainPane = new BorderPane();
         mainPane.setStyle("-fx-padding: 15px;");
 
-        // Trava o campo ID para edição manual (gerado automaticamente)
         txtId.setEditable(false);
 
-        // Carrega a lista de Ecopontos no ComboBox
         carregarEcopontos();
 
-        // Faz os Bindings entre os campos e as propriedades reativas do Control
         gerarBindings();
 
-        // Configura as colunas da TableView
         configurarTabela();
 
-        // Monta os painéis na tela
         mainPane.setTop(criarFormulario());
         mainPane.setCenter(table);
 
-        // Ações dos Botões
         btnSalvar.setOnAction(e -> {
             try {
                 control.salvar();
@@ -84,14 +74,12 @@ public class RegistroColetaBoundary extends Application {
 
         btnNovo.setOnAction(e -> control.novo());
 
-        // Evento de seleção da linha da tabela (popular os campos ao clicar)
         table.getSelectionModel().selectedItemProperty().addListener((obs, antigo, selecionado) -> {
             if (selecionado != null) {
                 control.setEntity(selecionado);
             }
         });
 
-        // Carrega todos os registros cadastrados ao iniciar a tela
         try {
             control.listarTodos();
         } catch (Exception ex) {
@@ -104,7 +92,6 @@ public class RegistroColetaBoundary extends Application {
         stage.show();
     }
 
-    // Vincula os controles visuais com o RegistroColetaControl
     private void gerarBindings() {
         Bindings.bindBidirectional(txtId.textProperty(), control.idProperty(), new NumberStringConverter());
         txtNomeMotorista.textProperty().bindBidirectional(control.nomeMotoristaProperty());
@@ -116,7 +103,6 @@ public class RegistroColetaBoundary extends Application {
         cmbEcoponto.valueProperty().bindBidirectional(control.ecopontoProperty());
     }
 
-    // Carrega os ecopontos do banco de dados para preencher a seleção
     private void carregarEcopontos() {
         try {
             EcopontoDAO ecopontoDAO = new EcopontoDAOImpl();
@@ -127,7 +113,6 @@ public class RegistroColetaBoundary extends Application {
         }
     }
 
-    // Constrói o layout do formulário usando GridPane
     private GridPane criarFormulario() {
         GridPane grid = new GridPane();
         grid.setHgap(10);
@@ -164,7 +149,6 @@ public class RegistroColetaBoundary extends Application {
         return grid;
     }
 
-    // Configura o mapeamento das colunas da TableView e a coluna de exclusão
     @SuppressWarnings("unchecked")
     private void configurarTabela() {
         TableColumn<RegistroColeta, Long> colId = new TableColumn<>("ID");
@@ -185,7 +169,6 @@ public class RegistroColetaBoundary extends Application {
         TableColumn<RegistroColeta, LocalDate> colData = new TableColumn<>("Data");
         colData.setCellValueFactory(new PropertyValueFactory<>("dataColeta"));
 
-        // Mapeia o nome do Ecoponto associado
         TableColumn<RegistroColeta, String> colEcoponto = new TableColumn<>("Ecoponto");
         colEcoponto.setCellValueFactory(itemData ->
                 new ReadOnlyStringWrapper(
@@ -193,7 +176,6 @@ public class RegistroColetaBoundary extends Application {
                 )
         );
 
-        // Coluna com o botão "Excluir" por linha
         TableColumn<RegistroColeta, Void> colAcoes = new TableColumn<>("Ações");
         Callback<TableColumn<RegistroColeta, Void>, TableCell<RegistroColeta, Void>> cellFactory =
                 param -> new TableCell<>() {
