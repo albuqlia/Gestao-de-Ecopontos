@@ -61,12 +61,10 @@ public class RegistroColetaControl {
         }
     }
 
-    // Limpa o formulário preparando para um novo cadastro
     public void novo() {
         setEntity(new RegistroColeta());
     }
 
-    // Grava um novo registro ou atualiza se já possuir ID
     public void salvar() throws Exception {
         RegistroColeta r = getEntity();
         if (r.getId() == 0) {
@@ -78,21 +76,18 @@ public class RegistroColetaControl {
         listarTodos();
     }
 
-    // Pesquisa por motorista e atualiza a ObservableList da tabela
     public void pesquisar() throws Exception {
         lista.clear();
         List<RegistroColeta> encontrados = registroColetaDAO.pesquisarPorMotorista(nomeMotorista.get());
         lista.addAll(encontrados);
     }
 
-    // Carrega todos os registros cadastrados no banco
     public void listarTodos() throws Exception {
         lista.clear();
         List<RegistroColeta> todos = registroColetaDAO.listarTodos();
         lista.addAll(todos);
     }
 
-    // Exclui um registro pelo ID e atualiza a lista da tela
     public void remover(long id) throws Exception {
         registroColetaDAO.remover(id);
         listarTodos();
