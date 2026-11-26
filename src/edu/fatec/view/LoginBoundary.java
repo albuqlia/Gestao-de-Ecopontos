@@ -18,7 +18,6 @@ public class LoginBoundary extends Application {
 
     @Override
     public void start(Stage stage) {
-        // Binding com o Control
         txtLogin.textProperty().bindBidirectional(control.loginProperty());
         txtSenha.textProperty().bindBidirectional(control.senhaProperty());
 
@@ -41,7 +40,6 @@ public class LoginBoundary extends Application {
                     mostrarAlerta(Alert.AlertType.INFORMATION, "Sucesso",
                             "Bem-vindo(a), " + control.getUsuarioLogado().getNomeUsuario() + "!");
 
-                    // Fecha a janela de login
                     stage.close();
 
                     MenuBoundary menu = new MenuBoundary();
