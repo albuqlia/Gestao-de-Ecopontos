@@ -43,7 +43,7 @@ public class MenuBoundary extends Application {
         });
 
         itemSair.setOnAction(e -> {
-            stage.close(); // Fecha o Menu Principal
+            stage.close();
             try {
                 LoginBoundary loginBoundary = new LoginBoundary();
                 loginBoundary.start(new Stage());
