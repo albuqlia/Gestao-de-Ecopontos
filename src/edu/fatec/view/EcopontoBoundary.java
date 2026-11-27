@@ -25,8 +25,8 @@ import javafx.util.converter.NumberStringConverter;
 public class EcopontoBoundary extends Application {
 
     private final TextField tfPesquisa = new TextField();
-    private final Button btnPesquisar = new Button("🔍 Pesquisar");
-    private final Button btnListarTodos = new Button("🔄 Listar Todos");
+    private final Button btnPesquisar = new Button("Pesquisar");
+    private final Button btnListarTodos = new Button("Listar Todos");
 
     private final TextField tfId = new TextField();
     private final TextField tfNome = new TextField();
