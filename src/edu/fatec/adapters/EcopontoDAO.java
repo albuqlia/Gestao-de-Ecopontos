@@ -11,6 +11,6 @@ public interface EcopontoDAO {
     void remover(long id) throws Exception;
     Ecoponto pesquisarPorId(long id) throws Exception;
     List<Ecoponto> listarTodos() throws Exception;
-    List<Ecoponto> pesquisarPorNome(String nome) throws Exception;
+    List<Ecoponto> pesquisar(String nome) throws Exception;
 
 }

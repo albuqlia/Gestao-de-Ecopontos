@@ -120,25 +120,33 @@ public class EcopontoDAOImpl implements EcopontoDAO {
     }
 
     @Override
-    public List<Ecoponto> pesquisarPorNome(String nome) throws Exception {
-
+    public List<Ecoponto> pesquisar(String termo) throws Exception {
         List<Ecoponto> lista = new ArrayList<>();
-        String sql = "SELECT * FROM ecoponto WHERE LOWER(nome_ecoponto) LIKE (?) AND ativo = TRUE ORDER BY nome_ecoponto";
+        String sql = "SELECT * FROM ecoponto WHERE nome_ecoponto LIKE ? OR bairro LIKE ?";
 
         try (Connection con = ResourceManager.getConnection();
              PreparedStatement stmt = con.prepareStatement(sql)) {
 
-            String termo = (nome == null) ? "" : nome.trim();
-            stmt.setString(1, "%" + nome + "%");
+            String filtro = "%" + termo + "%";
+            stmt.setString(1, filtro);
+            stmt.setString(2, filtro);
 
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
-                    lista.add(extrairObjeto(rs));
+                    Ecoponto e = new Ecoponto();
+                    e.setId(rs.getLong("id_ecoponto"));
+                    e.setNome(rs.getString("nome_ecoponto"));
+                    e.setBairro(rs.getString("bairro"));
+                    e.setEndereco(rs.getString("endereco"));
+                    e.setTipoResiduo(rs.getString("tipo_residuo"));
+                    e.setCapacidadeMaxima(rs.getDouble("capacidade_maxima"));
+                    e.setHorarioFuncionamento(rs.getString("horario_funcionamento"));
+                    e.setStatus(rs.getString("status"));
+                    lista.add(e);
                 }
             }
-
-            return lista;
         }
+        return lista;
     }
 
     private Ecoponto extrairObjeto(ResultSet rs) throws SQLException {

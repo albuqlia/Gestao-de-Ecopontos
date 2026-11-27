@@ -11,7 +11,7 @@ public class RegistroColetaDAOImpl implements RegistroColetaDAO {
 
     @Override
     public void adicionar(RegistroColeta registro) throws Exception {
-        String sql = "INSERT INTO registro_coleta (nome_motorista, cpf, telefone, material, peso, data_coleta, ecoponto) " +
+        String sql = "INSERT INTO registro_coleta (nome_motorista, cpf, telefone, material, peso, data_coleta, id_ecoponto) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection con = ResourceManager.getConnection();
@@ -39,7 +39,7 @@ public class RegistroColetaDAOImpl implements RegistroColetaDAO {
     @Override
     public void atualizar(RegistroColeta registro) throws Exception {
         String sql = "UPDATE registro_coleta SET nome_motorista = ?, cpf = ?, telefone = ?, " +
-                "material = ?, peso = ?, data_coleta = ?, ecoponto = ? WHERE id_coleta = ?";
+                "material = ?, peso = ?, data_coleta = ?, id_ecoponto = ? WHERE id_coleta = ?";
 
         try (Connection con = ResourceManager.getConnection();
             PreparedStatement stmt = con.prepareStatement(sql)){
@@ -75,7 +75,7 @@ public class RegistroColetaDAOImpl implements RegistroColetaDAO {
     @Override
     public RegistroColeta pesquisarPorId(long id) throws Exception {
         RegistroColeta r = null;
-        String sql = "SELECT rc.*, e.nome_ecoponto AS ecoponto_nome FROM registro_coleta rc " +
+        String sql = "SELECT rc.*, e.nome_ecoponto FROM registro_coleta rc " +
                 "INNER JOIN ecoponto e ON e.id_ecoponto = rc.id_ecoponto " +
                 "WHERE rc.id_coleta = ?";
 
@@ -98,7 +98,7 @@ public class RegistroColetaDAOImpl implements RegistroColetaDAO {
     public List<RegistroColeta> pesquisarPorMotorista(String nomeMotorista) throws Exception {
         List<RegistroColeta> lista = new ArrayList<>();
 
-        String sql = "SELECT rc.*, e.nome_ecoponto AS ecoponto_nome FROM registro_coleta rc " +
+        String sql = "SELECT rc.*, e.nome_ecoponto FROM registro_coleta rc " +
                 "INNER JOIN ecoponto e ON e.id_ecoponto = rc.id_ecoponto " +
                 "WHERE rc.nome_motorista LIKE ? ORDER BY rc.data_coleta DESC";
 
