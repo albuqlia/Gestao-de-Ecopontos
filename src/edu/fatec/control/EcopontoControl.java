@@ -18,6 +18,7 @@ public class EcopontoControl {
     private DoubleProperty capacidadeMaxima = new SimpleDoubleProperty(0.0);
     private StringProperty horarioFuncionamento = new SimpleStringProperty("");
     private StringProperty status = new SimpleStringProperty("");
+    private StringProperty termoBusca = new SimpleStringProperty("");
     private ObservableList<Ecoponto> lista = FXCollections.observableArrayList();
     private EcopontoDAO ecopontoDAO;
 
@@ -82,16 +83,15 @@ public class EcopontoControl {
         }
     }
 
-    public void pesquisarPorNome() {
-        try {
-            lista.clear();
-            String termo = (this.nome.get() == null) ? "" : this.nome.get().trim();
-            List<Ecoponto> resultado = ecopontoDAO.pesquisarPorNome(termo);
-            lista.addAll(resultado);
-        } catch (Exception ex) {
-            ex.printStackTrace();
+    public void pesquisar() throws Exception {
+        lista.clear();
+        if (termoBusca.get() == null || termoBusca.get().trim().isEmpty()) {
+            lista.addAll(ecopontoDAO.listarTodos());
+        } else {
+            lista.addAll(ecopontoDAO.pesquisar(termoBusca.get()));
         }
     }
+
 
     public void carregarTodos() {
         try {
@@ -124,5 +124,6 @@ public class EcopontoControl {
     public StringProperty horarioFuncionamentoProperty() { return horarioFuncionamento; }
     public StringProperty statusProperty() { return status; }
     public ObservableList<Ecoponto> getLista() { return lista; }
+    public StringProperty termoBuscaProperty() { return termoBusca; }
 
 }
