@@ -114,39 +114,39 @@ public class RegistroColetaBoundary extends Application {
     }
 
     private GridPane criarFormulario() {
-        GridPane grid = new GridPane();
-        grid.setHgap(10);
-        grid.setVgap(8);
-        grid.setStyle("-fx-padding: 0 0 15 0;");
+        GridPane gridForm = new GridPane();
+        gridForm.setHgap(10);
+        gridForm.setVgap(8);
+        gridForm.setStyle("-fx-padding: 0 0 15 0;");
 
-        grid.add(new Label("ID:"), 0, 0);
-        grid.add(tfId, 1, 0);
+        gridForm.add(new Label("ID:"), 0, 0);
+        gridForm.add(tfId, 1, 0);
 
-        grid.add(new Label("Motorista:"), 0, 1);
-        grid.add(tfNomeMotorista, 1, 1);
+        gridForm.add(new Label("Motorista:"), 0, 1);
+        gridForm.add(tfNomeMotorista, 1, 1);
 
-        grid.add(new Label("CPF:"), 0, 2);
-        grid.add(tfCpf, 1, 2);
+        gridForm.add(new Label("CPF:"), 0, 2);
+        gridForm.add(tfCpf, 1, 2);
 
-        grid.add(new Label("Telefone:"), 0, 3);
-        grid.add(tfTelefone, 1, 3);
+        gridForm.add(new Label("Telefone:"), 0, 3);
+        gridForm.add(tfTelefone, 1, 3);
 
-        grid.add(new Label("Material:"), 2, 0);
-        grid.add(tfMaterial, 3, 0);
+        gridForm.add(new Label("Material:"), 2, 0);
+        gridForm.add(tfMaterial, 3, 0);
 
-        grid.add(new Label("Peso (kg):"), 2, 1);
-        grid.add(tfPeso, 3, 1);
+        gridForm.add(new Label("Peso (kg):"), 2, 1);
+        gridForm.add(tfPeso, 3, 1);
 
-        grid.add(new Label("Data Coleta:"), 2, 2);
-        grid.add(tfDataColeta, 3, 2);
+        gridForm.add(new Label("Data Coleta:"), 2, 2);
+        gridForm.add(tfDataColeta, 3, 2);
 
-        grid.add(new Label("Ecoponto Origem:"), 2, 3);
-        grid.add(cmbEcoponto, 3, 3);
+        gridForm.add(new Label("Ecoponto Origem:"), 2, 3);
+        gridForm.add(cmbEcoponto, 3, 3);
 
         HBox boxBotoes = new HBox(10, btnSalvar, btnPesquisar, btnNovo);
-        grid.add(boxBotoes, 1, 4, 3, 1);
+        gridForm.add(boxBotoes, 1, 4, 3, 1);
 
-        return grid;
+        return gridForm;
     }
 
     @SuppressWarnings("unchecked")
