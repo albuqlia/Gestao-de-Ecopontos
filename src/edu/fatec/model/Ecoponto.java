@@ -78,5 +78,9 @@ public class Ecoponto {
     public void setStatus(String valor){
         this.status = valor;
     }
-
+    
+ @Override
+    public String toString() {
+        return nome + " - " + bairro;
+    }
 }
