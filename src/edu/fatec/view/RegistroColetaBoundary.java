@@ -22,13 +22,13 @@ import java.util.List;
 
 public class RegistroColetaBoundary extends Application {
 
-    private TextField txtId = new TextField();
-    private TextField txtNomeMotorista = new TextField();
-    private TextField txtCpf = new TextField();
-    private TextField txtTelefone = new TextField();
-    private TextField txtMaterial = new TextField();
-    private TextField txtPeso = new TextField();
-    private DatePicker txtDataColeta = new DatePicker(LocalDate.now());
+    private TextField tfId = new TextField();
+    private TextField tfNomeMotorista = new TextField();
+    private TextField tfCpf = new TextField();
+    private TextField tfTelefone = new TextField();
+    private TextField tfMaterial = new TextField();
+    private TextField tfPeso = new TextField();
+    private DatePicker tfDataColeta = new DatePicker(LocalDate.now());
     private ComboBox<Ecoponto> cmbEcoponto = new ComboBox<>();
 
     private Button btnSalvar = new Button("Salvar");
@@ -44,7 +44,7 @@ public class RegistroColetaBoundary extends Application {
         BorderPane mainPane = new BorderPane();
         mainPane.setStyle("-fx-padding: 15px;");
 
-        txtId.setEditable(false);
+        tfId.setEditable(false);
 
         carregarEcopontos();
 
@@ -93,13 +93,13 @@ public class RegistroColetaBoundary extends Application {
     }
 
     private void gerarBindings() {
-        Bindings.bindBidirectional(txtId.textProperty(), control.idProperty(), new NumberStringConverter());
-        txtNomeMotorista.textProperty().bindBidirectional(control.nomeMotoristaProperty());
-        txtCpf.textProperty().bindBidirectional(control.cpfProperty());
-        txtTelefone.textProperty().bindBidirectional(control.telefoneProperty());
-        txtMaterial.textProperty().bindBidirectional(control.materialProperty());
-        Bindings.bindBidirectional(txtPeso.textProperty(), control.pesoProperty(), new NumberStringConverter());
-        txtDataColeta.valueProperty().bindBidirectional(control.dataColetaProperty());
+        Bindings.bindBidirectional(tfId.textProperty(), control.idProperty(), new NumberStringConverter());
+        tfNomeMotorista.textProperty().bindBidirectional(control.nomeMotoristaProperty());
+        tfCpf.textProperty().bindBidirectional(control.cpfProperty());
+        tfTelefone.textProperty().bindBidirectional(control.telefoneProperty());
+        tfMaterial.textProperty().bindBidirectional(control.materialProperty());
+        Bindings.bindBidirectional(tfPeso.textProperty(), control.pesoProperty(), new NumberStringConverter());
+        tfDataColeta.valueProperty().bindBidirectional(control.dataColetaProperty());
         cmbEcoponto.valueProperty().bindBidirectional(control.ecopontoProperty());
     }
 
@@ -120,25 +120,25 @@ public class RegistroColetaBoundary extends Application {
         grid.setStyle("-fx-padding: 0 0 15 0;");
 
         grid.add(new Label("ID:"), 0, 0);
-        grid.add(txtId, 1, 0);
+        grid.add(tfId, 1, 0);
 
         grid.add(new Label("Motorista:"), 0, 1);
-        grid.add(txtNomeMotorista, 1, 1);
+        grid.add(tfNomeMotorista, 1, 1);
 
         grid.add(new Label("CPF:"), 0, 2);
-        grid.add(txtCpf, 1, 2);
+        grid.add(tfCpf, 1, 2);
 
         grid.add(new Label("Telefone:"), 0, 3);
-        grid.add(txtTelefone, 1, 3);
+        grid.add(tfTelefone, 1, 3);
 
         grid.add(new Label("Material:"), 2, 0);
-        grid.add(txtMaterial, 3, 0);
+        grid.add(tfMaterial, 3, 0);
 
         grid.add(new Label("Peso (kg):"), 2, 1);
-        grid.add(txtPeso, 3, 1);
+        grid.add(tfPeso, 3, 1);
 
         grid.add(new Label("Data Coleta:"), 2, 2);
-        grid.add(txtDataColeta, 3, 2);
+        grid.add(tfDataColeta, 3, 2);
 
         grid.add(new Label("Ecoponto Origem:"), 2, 3);
         grid.add(cmbEcoponto, 3, 3);
